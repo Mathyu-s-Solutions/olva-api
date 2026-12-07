@@ -1,0 +1,64 @@
+{
+  "name": "olva-api",
+  "version": "0.1.0",
+  "description": "API de Olva Courier para Node.js y TypeScript: rastreo de guías (50 por llamada), oficinas, ubigeos, cotización, registro de envíos y webhooks. SDK de olva.mathyusolutions.com (no oficial).",
+  "keywords": [
+    "olva",
+    "olva-api",
+    "olva-courier",
+    "api-olva",
+    "courier",
+    "peru",
+    "rastreo",
+    "tracking",
+    "envios",
+    "ubigeo",
+    "ecommerce",
+    "woocommerce",
+    "n8n",
+    "sdk"
+  ],
+  "homepage": "https://olva.mathyusolutions.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mathyu-s-Solutions/olva-api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Mathyu-s-Solutions/olva-api/issues"
+  },
+  "license": "MIT",
+  "author": "Mathyu's Solutions (https://mathyusolutions.com)",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node scripts/cjs-package.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}
